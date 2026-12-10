@@ -182,7 +182,7 @@ function applyLanguage(lang){
  localStorage.setItem("siberkalkan-language",lang);
 }
 languageSelect.value=localStorage.getItem("siberkalkan-language")||"tr";
-languageSelect.addEventListener("change",()=>{applyLanguage(languageSelect.value);renderModules();renderQuestion();updateClock()});
+languageSelect.addEventListener("change",()=>{renderModules();renderQuestion();applyLanguage(languageSelect.value);updateClock()});
 renderModules();updateProgress();renderQuestion();applyLanguage(languageSelect.value);updateClock();setInterval(updateClock,1000);
 </script>
 </body></html>
