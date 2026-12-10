@@ -189,21 +189,45 @@ Object.assign(translations.ru,{
 });
 
 function applyLanguage(lang){
- const dict=translations[lang]||{};
- document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title="SİBERKALKAN AKADEMİ";
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
- while(n=walker.nextNode()){
-  if(n.parentElement&&["SCRIPT","STYLE","OPTION"].includes(n.parentElement.tagName))continue;
-  if(n.__sourceText===undefined)n.__sourceText=n.nodeValue;
-  const src=n.__sourceText,key=src.trim();if(!key)continue;
-  if(dict[key]!==undefined){const a=src.match(/^\\s*/)?.[0]||"",b=src.match(/\\s*$/)?.[0]||"";n.nodeValue=a+dict[key]+b;}
-  else if(lang==="tr")n.nodeValue=src;
- }
- const pn={tr:pages,ar:{dashboard:"لوحة التعلّم",courses:"البرنامج التعليمي",schedule:"جدول الدروس الأسبوعي",labs:"المختبرات العملية",quiz:"اختبار المعرفة",resources:"الأدوات والمصادر"},en:{dashboard:"Learning Dashboard",courses:"Learning Path",schedule:"Weekly Schedule",labs:"Practice Labs",quiz:"Knowledge Quiz",resources:"Tools & Resources"},ru:{dashboard:"Панель обучения",courses:"Учебная программа",schedule:"Расписание на неделю",labs:"Практические лаборатории",quiz:"Проверка знаний",resources:"Инструменты и ресурсы"}};
- const active=document.querySelector(".page.active");if(active)document.getElementById("pageTitle").textContent=pn[lang][active.id];
- document.querySelectorAll(".nav button[data-page]").forEach(b=>{const s=b.querySelector("span");if(s)s.textContent=pn[lang][b.dataset.page]});
- const opts={tr:"Türkçe",ar:"العربية",en:"English",ru:"Русский"};[...languageSelect.options].forEach(o=>o.textContent=opts[o.value]);
- localStorage.setItem("siberkalkan-language",lang);
+  const dict=translations[lang]||{};
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.title="SİBERKALKAN AKADEMİ";
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+    if(node.parentElement&&["SCRIPT","STYLE","OPTION"].includes(node.parentElement.tagName)) continue;
+    if(node.__siberkalkanOriginal===undefined){
+      node.__siberkalkanOriginal=node.__sourceText!==undefined?node.__sourceText:(node.__trOriginal!==undefined?node.__trOriginal:node.nodeValue);
+    }
+    const original=node.__siberkalkanOriginal;
+    const key=original.trim();
+    if(!key) continue;
+    const translated=dict[key];
+    if(translated!==undefined){
+      const leading=original.match(/^\\s*/)?.[0]||"";
+      const trailing=original.match(/\\s*$/)?.[0]||"";
+      node.nodeValue=leading+translated+trailing;
+    }else{
+      node.nodeValue=original;
+    }
+  }
+  const pageNames={
+    tr:pages,
+    ar:{dashboard:"لوحة التعلّم",courses:"البرنامج التعليمي",schedule:"جدول الدروس الأسبوعي",labs:"مختبر التطبيقات",quiz:"اختبار المعرفة",resources:"الأدوات والمصادر"},
+    en:{dashboard:"Learning Dashboard",courses:"Learning Path",schedule:"Weekly Schedule",labs:"Practice Labs",quiz:"Knowledge Quiz",resources:"Tools & Resources"},
+    ru:{dashboard:"Панель обучения",courses:"Учебная программа",schedule:"Расписание на неделю",labs:"Практические лаборатории",quiz:"Проверка знаний",resources:"Инструменты и ресурсы"}
+  };
+  const names=pageNames[lang]||pageNames.tr;
+  const active=document.querySelector(".page.active");
+  if(active) document.getElementById("pageTitle").textContent=names[active.id]||"";
+  document.querySelectorAll(".nav button[data-page]").forEach(button=>{
+    const label=button.querySelector("span");
+    if(label) label.textContent=names[button.dataset.page]||label.textContent;
+  });
+  const optionNames={tr:"Türkçe",ar:"العربية",en:"English",ru:"Русский"};
+  [...languageSelect.options].forEach(option=>option.textContent=optionNames[option.value]||option.textContent);
+  localStorage.setItem("siberkalkan-language",lang);
 }
 languageSelect.value=localStorage.getItem("siberkalkan-language")||"tr";
 languageSelect.addEventListener("change",()=>{renderModules();renderQuestion();applyLanguage(languageSelect.value);updateClock()});
