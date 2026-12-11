@@ -1,0 +1,65 @@
+/* SİBERKALKAN AKADEMİ — Kitaplık veri kataloğu.
+   Türkçe ana kaynaktır. Kitaplar tamamlandıkça ders içerikleri bu dosyaya eklenir.
+   Hiçbir kitap tamamlanmış olarak işaretlenmez; içerik durumu açıkça gösterilir. */
+window.SIBERKALKAN_BOOKS = [
+{id:"fundamentals",level:"Başlangıç → Orta",status:"planning",icon:"🛡️",
+title:{tr:"Siber Güvenliğe Giriş",ar:"مقدمة في الأمن السيبراني",en:"Introduction to Cybersecurity",ru:"Введение в кибербезопасность"},
+description:{tr:"Bilgi güvenliği ilkeleri, tehditler, risk yönetimi ve güvenlik kültürü.",ar:"مبادئ أمن المعلومات والتهديدات وإدارة المخاطر والثقافة الأمنية.",en:"Information security principles, threats, risk management, and security culture.",ru:"Принципы информационной безопасности, угрозы, управление рисками и культура безопасности."},
+chapters:[
+{tr:"Bilgi Güvenliğinin Temelleri",ar:"أساسيات أمن المعلومات",en:"Foundations of Information Security",ru:"Основы информационной безопасности"},
+{tr:"Tehditler, Zafiyetler ve Risk",ar:"التهديدات والثغرات والمخاطر",en:"Threats, Vulnerabilities, and Risk",ru:"Угрозы, уязвимости и риски"},
+{tr:"Kimlik, Erişim ve Parola Güvenliği",ar:"الهوية والتحكم بالوصول وأمن كلمات المرور",en:"Identity, Access, and Password Security",ru:"Идентификация, доступ и безопасность паролей"},
+{tr:"Kriptografinin Temelleri",ar:"أساسيات التشفير",en:"Cryptography Fundamentals",ru:"Основы криптографии"},
+{tr:"Güvenlik Politikaları ve Farkındalık",ar:"سياسات الأمن والتوعية",en:"Security Policies and Awareness",ru:"Политики безопасности и осведомлённость"},
+{tr:"Güvenlik Yaşam Döngüsü ve Kariyer",ar:"دورة حياة الأمن والمسار المهني",en:"Security Lifecycle and Career",ru:"Жизненный цикл безопасности и карьера"}]},
+{id:"linux",level:"Başlangıç → İleri",status:"planning",icon:"🐧",
+title:{tr:"Linux ve Kali Linux",ar:"Linux وKali Linux",en:"Linux and Kali Linux",ru:"Linux и Kali Linux"},
+description:{tr:"Linux mimarisi, terminal, kullanıcılar, izinler, servisler ve güvenli laboratuvar.",ar:"بنية Linux والطرفية والمستخدمون والصلاحيات والخدمات والمختبر الآمن.",en:"Linux architecture, terminal, users, permissions, services, and safe labs.",ru:"Архитектура Linux, терминал, пользователи, права, службы и безопасная лаборатория."},
+chapters:[
+{tr:"Linux Mimarisi ve Dağıtımlar",ar:"بنية Linux والتوزيعات",en:"Linux Architecture and Distributions",ru:"Архитектура Linux и дистрибутивы"},
+{tr:"Dosya Sistemi ve Terminal",ar:"نظام الملفات والطرفية",en:"File System and Terminal",ru:"Файловая система и терминал"},
+{tr:"Kullanıcılar, Gruplar ve İzinler",ar:"المستخدمون والمجموعات والصلاحيات",en:"Users, Groups, and Permissions",ru:"Пользователи, группы и права"},
+{tr:"Süreçler, Servisler ve Paket Yönetimi",ar:"العمليات والخدمات وإدارة الحزم",en:"Processes, Services, and Package Management",ru:"Процессы, службы и управление пакетами"},
+{tr:"Ağ Araçları ve Sistem Günlükleri",ar:"أدوات الشبكة وسجلات النظام",en:"Network Tools and System Logs",ru:"Сетевые инструменты и системные журналы"},
+{tr:"Kali Linux ile İzole Laboratuvar",ar:"مختبر معزول باستخدام Kali Linux",en:"Isolated Lab with Kali Linux",ru:"Изолированная лаборатория с Kali Linux"}]},
+{id:"network",level:"Başlangıç → İleri",status:"planning",icon:"🌐",
+title:{tr:"Ağ Güvenliği",ar:"أمن الشبكات",en:"Network Security",ru:"Безопасность сетей"},
+description:{tr:"TCP/IP, yönlendirme, DNS, kablosuz ağlar, güvenlik duvarları ve izleme.",ar:"TCP/IP والتوجيه وDNS والشبكات اللاسلكية والجدران النارية والمراقبة.",en:"TCP/IP, routing, DNS, wireless networks, firewalls, and monitoring.",ru:"TCP/IP, маршрутизация, DNS, беспроводные сети, межсетевые экраны и мониторинг."},
+chapters:[
+{tr:"Ağ Modelleri ve TCP/IP",ar:"نماذج الشبكات وTCP/IP",en:"Network Models and TCP/IP",ru:"Сетевые модели и TCP/IP"},
+{tr:"IP Adresleme ve Alt Ağlar",ar:"عنونة IP والشبكات الفرعية",en:"IP Addressing and Subnets",ru:"IP-адресация и подсети"},
+{tr:"DNS, DHCP ve Temel Servisler",ar:"DNS وDHCP والخدمات الأساسية",en:"DNS, DHCP, and Core Services",ru:"DNS, DHCP и основные службы"},
+{tr:"Yönlendirme ve Ağ Segmentasyonu",ar:"التوجيه وتقسيم الشبكات",en:"Routing and Network Segmentation",ru:"Маршрутизация и сегментация сети"},
+{tr:"Firewall ve Kablosuz Ağ Güvenliği",ar:"الجدار الناري وأمن الشبكات اللاسلكية",en:"Firewalls and Wireless Security",ru:"Межсетевые экраны и безопасность Wi-Fi"},
+{tr:"Ağ İzleme ve Olay Analizi",ar:"مراقبة الشبكة وتحليل الحوادث",en:"Network Monitoring and Incident Analysis",ru:"Мониторинг сети и анализ инцидентов"}]},
+{id:"pentest",level:"Orta → İleri",status:"planning",icon:"🧪",
+title:{tr:"Etik Sızma Testi",ar:"اختبار الاختراق الأخلاقي",en:"Ethical Penetration Testing",ru:"Этичное тестирование на проникновение"},
+description:{tr:"Yazılı izin, kapsam, metodoloji, güvenli test ve sorumlu raporlama.",ar:"الإذن المكتوب والنطاق والمنهجية والاختبار الآمن وإعداد التقارير المسؤول.",en:"Written authorization, scope, methodology, safe testing, and responsible reporting.",ru:"Письменное разрешение, рамки, методология, безопасное тестирование и отчётность."},
+chapters:[
+{tr:"Etik, Hukuk ve Yazılı Yetkilendirme",ar:"الأخلاقيات والقانون والتفويض المكتوب",en:"Ethics, Law, and Written Authorization",ru:"Этика, право и письменное разрешение"},
+{tr:"Kapsam ve Test Planı",ar:"النطاق وخطة الاختبار",en:"Scope and Test Plan",ru:"Объём и план тестирования"},
+{tr:"Keşif ve Varlık Envanteri",ar:"الاستطلاع وجرد الأصول",en:"Discovery and Asset Inventory",ru:"Разведка и инвентаризация активов"},
+{tr:"Web Uygulama Güvenliği",ar:"أمن تطبيقات الويب",en:"Web Application Security",ru:"Безопасность веб-приложений"},
+{tr:"Kontrollü Doğrulama ve Kanıt",ar:"التحقق المنضبط والأدلة",en:"Controlled Validation and Evidence",ru:"Контролируемая проверка и доказательства"},
+{tr:"Raporlama ve Düzeltme Takibi",ar:"التقارير ومتابعة المعالجة",en:"Reporting and Remediation Tracking",ru:"Отчётность и контроль исправлений"}]},
+{id:"vulnerability",level:"Orta → İleri",status:"planning",icon:"🔎",
+title:{tr:"Zafiyet Analizi ve Savunma",ar:"تحليل الثغرات والدفاع",en:"Vulnerability Analysis and Defense",ru:"Анализ уязвимостей и защита"},
+description:{tr:"Varlık yönetimi, zafiyet doğrulama, risk önceliklendirme, yamalama ve savunma.",ar:"إدارة الأصول والتحقق من الثغرات وترتيب المخاطر والتحديثات والدفاع.",en:"Asset management, vulnerability validation, risk prioritization, patching, and defense.",ru:"Управление активами, проверка уязвимостей, приоритизация рисков, обновления и защита."},
+chapters:[
+{tr:"Varlık Envanteri ve Güvenli Yapılandırma",ar:"جرد الأصول والتهيئة الآمنة",en:"Asset Inventory and Secure Configuration",ru:"Инвентаризация активов и безопасная настройка"},
+{tr:"Zafiyet Türleri ve CVE/CVSS",ar:"أنواع الثغرات وCVE/CVSS",en:"Vulnerability Types and CVE/CVSS",ru:"Типы уязвимостей и CVE/CVSS"},
+{tr:"Tarama Sonuçlarını Doğrulama",ar:"التحقق من نتائج الفحص",en:"Validating Scan Results",ru:"Проверка результатов сканирования"},
+{tr:"Risk Önceliklendirme ve Yama Yönetimi",ar:"ترتيب المخاطر وإدارة التحديثات",en:"Risk Prioritization and Patch Management",ru:"Приоритизация рисков и управление исправлениями"},
+{tr:"Günlükler, SIEM ve Tespit",ar:"السجلات وSIEM والكشف",en:"Logs, SIEM, and Detection",ru:"Журналы, SIEM и обнаружение"},
+{tr:"Olay Müdahalesi ve İyileştirme",ar:"الاستجابة للحوادث والتحسين",en:"Incident Response and Improvement",ru:"Реагирование на инциденты и улучшение"}]},
+{id:"forensics",level:"Orta → İleri",status:"planning",icon:"🧬",
+title:{tr:"Dijital Adli Bilişim ve Proje",ar:"الأدلة الجنائية الرقمية والمشروع",en:"Digital Forensics and Capstone Project",ru:"Цифровая криминалистика и итоговый проект"},
+description:{tr:"Kanıt koruma, disk ve bellek inceleme, zaman çizelgesi, raporlama ve bitirme projesi.",ar:"حفظ الأدلة وفحص الأقراص والذاكرة والخط الزمني والتقارير ومشروع التخرج.",en:"Evidence preservation, disk and memory analysis, timelines, reporting, and capstone.",ru:"Сохранение доказательств, анализ дисков и памяти, временные шкалы, отчёты и итоговый проект."},
+chapters:[
+{tr:"Dijital Adli Bilişime Giriş",ar:"مقدمة في الأدلة الجنائية الرقمية",en:"Introduction to Digital Forensics",ru:"Введение в цифровую криминалистику"},
+{tr:"Kanıt Bütünlüğü ve Zincirleme Muhafaza",ar:"سلامة الأدلة وسلسلة الحيازة",en:"Evidence Integrity and Chain of Custody",ru:"Целостность доказательств и цепочка хранения"},
+{tr:"Disk Görüntüleme ve Dosya Sistemleri",ar:"تصوير الأقراص وأنظمة الملفات",en:"Disk Imaging and File Systems",ru:"Создание образов дисков и файловые системы"},
+{tr:"Bellek ve Sistem Günlüğü İncelemesi",ar:"تحليل الذاكرة وسجلات النظام",en:"Memory and System Log Analysis",ru:"Анализ памяти и системных журналов"},
+{tr:"Zaman Çizelgesi ve Olayın Yeniden Kurulması",ar:"الخط الزمني وإعادة بناء الحادث",en:"Timeline and Incident Reconstruction",ru:"Временная шкала и реконструкция инцидента"},
+{tr:"Bitirme Projesi ve Teknik Rapor",ar:"مشروع التخرج والتقرير التقني",en:"Capstone Project and Technical Report",ru:"Итоговый проект и технический отчёт"}]}
+];
